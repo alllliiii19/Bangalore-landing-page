@@ -13,6 +13,38 @@ export type ServiceCard = {
   iconAlt?: string
 }
 
+export type CountryCardData = {
+  _key: string
+  name: string
+  description?: string
+  linkLabel?: string
+  flag?: SanityImageSource
+  flagAlt?: string
+  image?: SanityImageSource
+  imageAlt?: string
+}
+
+export type FeatureItem = { _key: string; text: string; icon?: SanityImageSource; iconAlt?: string }
+
+export type WhyCard = {
+  _key: string
+  title: string
+  description?: string
+  number?: string
+  icon?: SanityImageSource
+  iconAlt?: string
+}
+
+export type Review = {
+  _key: string
+  name: string
+  subtitle?: string
+  rating?: number
+  text?: string
+  photo?: SanityImageSource
+  photoAlt?: string
+}
+
 export type Landing = {
   hero?: {
     heading: string; description?: string; image?: SanityImageSource; imageAlt?: string
@@ -25,9 +57,41 @@ export type Landing = {
   }
   trustedImmigration?: { heading: string; paragraphs?: string[]; image?: SanityImageSource; imageAlt?: string }
   services?: { heading: string; description?: string; buttonLabel?: string; cards?: ServiceCard[] }
+  permanentResidency?: {
+    heading: string
+    description?: string
+    cards?: CountryCardData[]
+    banner?: {
+      heading?: string; description?: string; buttonLabel?: string
+      image?: SanityImageSource; imageAlt?: string; backgroundImage?: SanityImageSource
+    }
+  }
+  countries?: { heading: string; paragraphs?: string[]; cards?: CountryCardData[]; buttonLabel?: string }
+  globalOpportunity?: {
+    heading: string
+    highlight?: string
+    description?: string
+    items?: FeatureItem[]
+    buttonLabel?: string
+    backgroundImage?: SanityImageSource
+    bubbles?: string[]
+    bubbleImage?: SanityImageSource
+    personImage?: SanityImageSource
+    personAlt?: string
+    booksImage?: SanityImageSource
+    booksAlt?: string
+  }
+  whyChoose?: {
+    heading: string
+    description?: string
+    cards?: WhyCard[]
+    image?: SanityImageSource
+    imageAlt?: string
+  }
+  experiences?: { heading: string; description?: string; reviews?: Review[] }
 }
 
-export const LANDING_QUERY = groq`*[_type == "landingPage"][0]{ hero, consultation, trustedImmigration, services }`
+export const LANDING_QUERY = groq`*[_type == "landingPage"][0]{ hero, consultation, trustedImmigration, services, permanentResidency, countries, globalOpportunity, whyChoose, experiences }`
 
 export async function getLanding() {
   'use cache'

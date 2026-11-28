@@ -1,6 +1,7 @@
 'use client' // the only client component: useActionState handles pending, errors and success
 import { useActionState, type ReactNode } from 'react'
 import { submitEnquiry, type FormState } from '@/app/actions'
+import { redButton } from './ui'
 
 type Props = {
   heading: string; nameLabel: string; phoneLabel: string; emailLabel: string
@@ -9,7 +10,7 @@ type Props = {
 
 const initial: FormState = { ok: false, message: '' }
 const field =
-  'h-[46px] w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 text-[15px] text-slate-800 outline-none placeholder:text-slate-500 focus:border-sky-400 focus:ring-2 focus:ring-sky-200'
+  'h-[49px] w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 text-[15px] text-slate-800 outline-none placeholder:text-slate-500 focus:border-sky-400 focus:ring-2 focus:ring-sky-200'
 const select = `${field} appearance-none pr-10 invalid:text-slate-500`
 
 // Small line icons, drawn inline so there is nothing extra to install
@@ -26,7 +27,7 @@ const PhoneIcon = () => (
 const MailIcon = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7.5 8.5 6 8.5-6" /></Svg>
 const DocIcon = () => <Svg><rect x="5" y="4" width="14" height="17" rx="2.5" /><path d="M9 4v3h6V4M9 12h6M9 16h4" /></Svg>
 const Chevron = () => <Svg className="h-4 w-4"><path d="m6 9 6 6 6-6" /></Svg>
-const Arrow = () => <Svg className="h-[18px] w-[18px]"><path d="M5 12h14M13 6l6 6-6 6" /></Svg>
+const Arrow = () => <Svg className="h-6 w-6"><path d="M5 12h14M13 6l6 6-6 6" /></Svg>
 
 // Icon on the left of the box, optional chevron on the right (dropdowns)
 function Box({ icon, chevron, children }: { icon: ReactNode; chevron?: boolean; children: ReactNode }) {
@@ -45,10 +46,10 @@ export default function EnquiryForm(p: Props) {
 
   return (
     <form id="enquiry-form" action={action} noValidate
-      className="scroll-mt-6 rounded-[20px] border border-sky-200 bg-white p-7 shadow-[0_8px_30px_rgba(30,80,140,0.12)]">
-      <h2 className="mb-6 text-[24px] font-semibold leading-[30px] text-slate-900">{p.heading}</h2>
+      className="scroll-mt-6 rounded-[20px] border border-sky-200 bg-white px-5 py-6 shadow-[0_8px_30px_rgba(30,80,140,0.12)] lg:px-[33px] lg:py-[30px]">
+      <h2 className="mb-6 font-[family-name:var(--font-dm-sans)] text-[24px] font-bold leading-[30px] text-[#222222] lg:max-w-[344px] lg:text-[30px] lg:leading-[35.6px]">{p.heading}</h2>
 
-      <div className="space-y-4">
+      <div className="space-y-5 lg:max-w-[451px] lg:space-y-[18.5px]">
         <div>
           <Box icon={<UserIcon />}><input name="name" placeholder={p.nameLabel} autoComplete="name" className={field} /></Box>
           {err('name')}
@@ -82,7 +83,7 @@ export default function EnquiryForm(p: Props) {
       </div>
 
       <button disabled={pending}
-        className="mt-6 inline-flex h-[50px] items-center gap-3 rounded-full bg-gradient-to-r from-[#e6002e] to-[#a8122c] pl-7 pr-6 text-[16px] font-medium text-white disabled:opacity-60">
+        className={`${redButton} mt-6 min-w-[296px] disabled:opacity-60`}>
         {pending ? 'Sending…' : <>{p.submitLabel}<Arrow /></>}
       </button>
 

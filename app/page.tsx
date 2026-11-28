@@ -4,12 +4,18 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Trusted from './components/Trusted'
 import Services from './components/Services'
+import PermanentResidency from './components/PermanentResidency'
+import Countries from './components/Countries'
+import GlobalOpportunity from './components/GlobalOpportunity'
+import WhyChoose from './components/WhyChoose'
+import Experiences from './components/Experiences'
+import PageSkeleton from './components/PageSkeleton'
 
 export default function Page() {
   return (
     <>
       <Navbar />
-      <Suspense fallback={<div className="min-h-[560px] bg-sky-100" />}>
+      <Suspense fallback={<PageSkeleton />}>
         <Content />
       </Suspense>
     </>
@@ -24,6 +30,11 @@ async function Content() {
       <Hero hero={data.hero} form={data.consultation} />
       <Trusted data={data.trustedImmigration} />
       <Services data={data.services} />
+      <PermanentResidency data={data.permanentResidency} />
+      <Countries data={data.countries} />
+      <GlobalOpportunity data={data.globalOpportunity} />
+      <WhyChoose data={data.whyChoose} />
+      <Experiences data={data.experiences} />
     </>
   )
 }

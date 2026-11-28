@@ -36,7 +36,7 @@ export default function Navbar() {
           <span className="mr-4 hidden h-6 w-px bg-slate-200 sm:block" />
           <button
             type="button"
-            className="h-[38px] whitespace-nowrap rounded-full bg-gradient-to-r from-[#f0002f] to-[#d60027] px-4 text-[14px] font-medium text-white shadow-[0_2px_6px_rgba(230,0,46,0.35)]"
+            className="h-[38px] whitespace-nowrap rounded-full bg-gradient-to-r from-[#CE3345] to-[#992A37] px-4 font-[family-name:var(--font-jakarta)] text-[14px] font-medium text-white shadow-[0_2px_6px_rgba(153,42,55,0.35)]"
           >
             Explore Opportunities
           </button>
