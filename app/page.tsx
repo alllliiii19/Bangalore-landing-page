@@ -9,6 +9,9 @@ import Countries from './components/Countries'
 import GlobalOpportunity from './components/GlobalOpportunity'
 import WhyChoose from './components/WhyChoose'
 import Experiences from './components/Experiences'
+import Faq from './components/Faq'
+import Contact from './components/Contact'
+import Footer from './Footer'
 import PageSkeleton from './components/PageSkeleton'
 
 export default function Page() {
@@ -18,6 +21,8 @@ export default function Page() {
       <Suspense fallback={<PageSkeleton />}>
         <Content />
       </Suspense>
+      <Contact />
+      <Footer />
     </>
   )
 }
@@ -35,6 +40,7 @@ async function Content() {
       <GlobalOpportunity data={data.globalOpportunity} />
       <WhyChoose data={data.whyChoose} />
       <Experiences data={data.experiences} />
+      <Faq data={data.faq} />
     </>
   )
 }

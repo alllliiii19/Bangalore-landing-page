@@ -45,6 +45,8 @@ export type Review = {
   photoAlt?: string
 }
 
+export type FaqItem = { _key: string; question: string; answer?: string }
+
 export type Landing = {
   hero?: {
     heading: string; description?: string; image?: SanityImageSource; imageAlt?: string
@@ -80,6 +82,8 @@ export type Landing = {
     personAlt?: string
     booksImage?: SanityImageSource
     booksAlt?: string
+    arrowImage?: SanityImageSource
+    scribbleImage?: SanityImageSource
   }
   whyChoose?: {
     heading: string
@@ -89,9 +93,10 @@ export type Landing = {
     imageAlt?: string
   }
   experiences?: { heading: string; description?: string; reviews?: Review[] }
+  faq?: { heading: string; highlight?: string; items?: FaqItem[] }
 }
 
-export const LANDING_QUERY = groq`*[_type == "landingPage"][0]{ hero, consultation, trustedImmigration, services, permanentResidency, countries, globalOpportunity, whyChoose, experiences }`
+export const LANDING_QUERY = groq`*[_type == "landingPage"][0]{ hero, consultation, trustedImmigration, services, permanentResidency, countries, globalOpportunity, whyChoose, experiences, faq }`
 
 export async function getLanding() {
   'use cache'

@@ -3,14 +3,16 @@ import { urlFor } from '@/sanity/lib/image'
 import type { Landing } from '@/sanity/lib/queries'
 import { redButton, ArrowIcon } from './ui'
 
-// Where each thought bubble sits, as a % of the section (measured from the 1920 x 885 Figma frame).
-// The same bubble image is repeated five times; the text comes from the CMS.
+// Where each thought bubble sits, as a % of the 1919 x 887 Figma frame (laptop and up). The same bubble image is used
+// five times; the text comes from the CMS. Bubbles 2 and 4 are drawn bigger and mirrored in the design (tail on the right).
+// Bubbles 2 and 5 are exact (Figma panels); 1, 3 and 4 are placed from where their text sits in the design.
+// textW is the width of the text box inside the bubble, set so the lines break where they do in the design.
 const BUBBLES = [
-  { left: '28%', top: '17.2%' },
-  { left: '17.3%', top: '30%' },
-  { left: '28.1%', top: '37.2%' },
-  { left: '15.6%', top: '49.1%' },
-  { left: '32.4%', top: '54.1%' },
+  { left: '20.68%', top: '7.11%', width: '14.85%', flip: false, textW: '56%' },
+  { left: '8.86%', top: '18.71%', width: '16.75%', flip: true, textW: '54%' },
+  { left: '20.71%', top: '26.97%', width: '14.85%', flip: false, textW: '68%' },
+  { left: '7.24%', top: '37.69%', width: '16.75%', flip: true, textW: '50%' },
+  { left: '24.96%', top: '43.85%', width: '14.85%', flip: false, textW: '54%' },
 ]
 
 const DotIcon = () => (
@@ -29,7 +31,7 @@ export default function GlobalOpportunity({ data }: { data?: Landing['globalOppo
       {/* Outer box fixes the width at 1920px max: percentage padding is measured from the parent's width,
           so it must sit one level below the box that has the max width (otherwise very wide screens break it). */}
       <div className="mx-auto max-w-[1920px]">
-      <div className="relative px-6 py-12 xl:min-h-[min(885px,46.09vw)] xl:py-0 xl:pb-[4.7%] xl:pl-[57.2%] xl:pr-[10.1%] xl:pt-[6.15%]">
+      <div className="relative px-6 py-12 xl:min-h-[min(887px,46.2vw)] xl:py-0 xl:pb-[4.7%] xl:pl-[56.9%] xl:pr-[10.4%] xl:pt-[5.57%]">
         {data.backgroundImage && (
           <div aria-hidden className="absolute inset-0 overflow-hidden">
             <Image
@@ -65,52 +67,122 @@ export default function GlobalOpportunity({ data }: { data?: Landing['globalOppo
           </div>
         )}
 
-        {/* person (woman with laptop) */}
-        {data.personImage && (
-          <div className="relative mx-auto mb-6 h-[280px] w-[302px] xl:absolute xl:bottom-[8.5%] xl:left-[17%] xl:mx-0 xl:mb-0 xl:h-auto xl:w-[19%] xl:aspect-[744/690]">
-            <Image
-              src={urlFor(data.personImage).width(1000).url()}
-              alt={data.personAlt ?? ''}
-              fill
-              sizes="(min-width: 1280px) 19vw, 302px"
-              className="object-contain object-bottom"
-            />
-          </div>
-        )}
-
-        {/* books (Germany, Australia, Canada reports) */}
-        {data.booksImage && (
-          <div className="relative mx-auto mb-8 h-[300px] w-[215px] xl:absolute xl:left-[36.25%] xl:top-[30.7%] xl:mx-0 xl:mb-0 xl:h-auto xl:w-[21%] xl:aspect-[403/562]">
-            <Image
-              src={urlFor(data.booksImage).width(900).url()}
-              alt={data.booksAlt ?? ''}
-              fill
-              sizes="(min-width: 1280px) 21vw, 215px"
-              className="object-contain"
-            />
+        {/* person (woman with laptop) and books (Germany, Australia, Canada reports).
+            Phone / tablet: a band with the two drawings, then one row with the woman and the books overlapping her right side
+            (her picture ends in a straight cut, so her bottom edge fades out).
+            In the band: the scribble comes out of her head, right under the last thought bubble, and the white arrow goes
+            over her head towards the books. The band is as high as it is wide / 4, so it scales with the screen.
+            Laptop and up: the wrapper disappears (xl:contents) and each picture is placed on its own. */}
+        {(data.personImage || data.booksImage) && (
+          <div className={`mx-auto mb-8 max-w-[560px] xl:contents ${data.arrowImage || data.scribbleImage ? '' : '-mt-3'}`}>
+            {(data.arrowImage || data.scribbleImage) && (
+              <div aria-hidden className="relative aspect-[345/84] w-full xl:hidden">
+                {data.scribbleImage && (
+                  <Image
+                    src={urlFor(data.scribbleImage).width(300).url()}
+                    alt=""
+                    width={96}
+                    height={79}
+                    unoptimized
+                    className="pointer-events-none absolute bottom-[14%] left-[24%] h-auto w-[15%]"
+                  />
+                )}
+                {data.arrowImage && (
+                  <Image
+                    src={urlFor(data.arrowImage).width(600).url()}
+                    alt=""
+                    width={282}
+                    height={215}
+                    unoptimized
+                    className="pointer-events-none absolute bottom-0 left-[40%] h-auto w-[32%] drop-shadow-[0_0_5px_rgba(20,90,190,0.6)]"
+                  />
+                )}
+              </div>
+            )}
+            <div className="flex items-end justify-center xl:contents">
+              {data.personImage && (
+                <div className="relative aspect-[744/690] w-[62%] shrink-0 [mask-image:linear-gradient(to_bottom,#000_84%,transparent)] xl:absolute xl:bottom-[1.27%] xl:left-[13.67%] xl:w-[19.29%] xl:[mask-image:none]">
+                  <Image
+                    src={urlFor(data.personImage).width(1000).url()}
+                    alt={data.personAlt ?? ''}
+                    fill
+                    sizes="(min-width: 1280px) 20vw, (min-width: 640px) 350px, 62vw"
+                    className="object-contain object-bottom"
+                  />
+                </div>
+              )}
+              {data.booksImage && (
+                <div className="relative -ml-[8%] aspect-[403/562] w-[42%] shrink-0 xl:absolute xl:left-[36.09%] xl:top-[30.42%] xl:ml-0 xl:w-[20.9%]">
+                  <Image
+                    src={urlFor(data.booksImage).width(900).url()}
+                    alt={data.booksAlt ?? ''}
+                    fill
+                    sizes="(min-width: 1280px) 21vw, (min-width: 640px) 240px, 42vw"
+                    className="object-contain"
+                  />
+                </div>
+              )}
+            </div>
           </div>
         )}
 
         {/* thought bubbles (laptop and up) */}
         {data.bubbleImage &&
-          data.bubbles?.slice(0, BUBBLES.length).map((text, i) => (
-            <div
-              key={i}
-              style={{ left: BUBBLES[i].left, top: BUBBLES[i].top }}
-              className="absolute hidden aspect-[570/380] w-[16.5%] -translate-x-[49%] -translate-y-[46%] xl:block"
-            >
-              <Image
-                src={urlFor(data.bubbleImage!).width(600).url()}
-                alt=""
-                fill
-                sizes="17vw"
-                className="object-contain"
-              />
-              <p className="absolute left-[49%] top-[46%] w-[58%] -translate-x-1/2 -translate-y-1/2 text-center font-[family-name:var(--font-jakarta)] text-[clamp(11px,0.975vw,18.7px)] font-semibold leading-[1.2] text-black">
-                {text}
-              </p>
-            </div>
-          ))}
+          data.bubbles?.slice(0, BUBBLES.length).map((text, i) => {
+            const b = BUBBLES[i]
+            return (
+              <div
+                key={i}
+                style={{ left: b.left, top: b.top, width: b.width }}
+                className="absolute hidden aspect-[570/380] xl:block"
+              >
+                <Image
+                  src={urlFor(data.bubbleImage!).width(700).url()}
+                  alt=""
+                  fill
+                  sizes="17vw"
+                  className={`object-contain ${b.flip ? '-scale-x-100' : ''}`}
+                />
+                <p
+                  style={{ width: b.textW }}
+                  className={`absolute top-[46%] -translate-x-1/2 -translate-y-1/2 text-center font-[family-name:var(--font-jakarta)] text-[clamp(11px,0.975vw,18.7px)] font-semibold leading-[1.2] text-black ${
+                    b.flip ? 'left-[49.5%]' : 'left-[49%]'
+                  }`}
+                >
+                  {text}
+                </p>
+              </div>
+            )
+          })}
+
+        {/* two small drawings from the design (laptop and up), both set in Sanity (Global Opportunity Report Section):
+            the white curved arrow pointing to the heading and the scribble next to the last thought bubble.
+            Percentages are of the 1919 x 887 Figma frame.
+            Scribble: 96 x 79 at 412, 445.
+            Arrow: Figma has it 253.06 x 126.53, turned 22.88deg clockwise, at 727, 53 (that is the outline of the turned picture:
+            282.33 x 214.97). The picture exported from Figma already has the turn in it, so it is shown straight in that outline. */}
+        {data.arrowImage && (
+          <Image
+            src={urlFor(data.arrowImage).width(600).url()}
+            alt=""
+            aria-hidden
+            width={282}
+            height={215}
+            unoptimized
+            className="pointer-events-none absolute hidden h-auto xl:left-[37.88%] xl:top-[5.98%] xl:block xl:w-[14.71%]"
+          />
+        )}
+        {data.scribbleImage && (
+          <Image
+            src={urlFor(data.scribbleImage).width(300).url()}
+            alt=""
+            aria-hidden
+            width={96}
+            height={79}
+            unoptimized
+            className="pointer-events-none absolute hidden h-auto xl:left-[21.47%] xl:top-[50.17%] xl:block xl:w-[5%]"
+          />
+        )}
 
         {/* text column */}
         <div className="relative">
@@ -150,7 +222,7 @@ export default function GlobalOpportunity({ data }: { data?: Landing['globalOppo
             </ul>
           )}
           {/* scrolls to the enquiry form, like the other CTA buttons */}
-          <a href="#enquiry-form" className={`${redButton} mt-8 xl:mt-[2.4vw]`}>
+          <a href="#enquiry-form" className={`${redButton} mt-8 h-auto! min-h-[59px] max-w-full whitespace-normal! px-6! py-2 text-center text-[16px]! sm:whitespace-nowrap! sm:px-[39px]! sm:text-[18px]! xl:mt-[2.4vw]`}>
             {data.buttonLabel ?? 'Discover Global Opportunities'}
             <ArrowIcon />
           </a>

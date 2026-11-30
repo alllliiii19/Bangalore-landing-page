@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ['192.168.0.22'], // your laptop's IP
   allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok-free.dev'],
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],

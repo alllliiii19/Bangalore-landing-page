@@ -1,4 +1,5 @@
 ﻿import Image from 'next/image'
+import NavUserButton from './NavUserButton'
 
 const Chevron = () => (
   <svg aria-hidden width="10" height="10" viewBox="0 0 8 8" fill="none" className="ml-1 inline-block">
@@ -32,8 +33,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center">
-          <span className="mr-4 hidden h-[28px] w-[28px] rounded-full bg-[#3a3a40] sm:block" />
-          <span className="mr-4 hidden h-6 w-px bg-slate-200 sm:block" />
+          {/* User icon + divider (Figma: 38px circle, 12px gaps). Pass href="/login" when a login page exists. */}
+          <div className="mr-3 hidden items-center gap-3 sm:flex">
+            <NavUserButton />
+          </div>
           <button
             type="button"
             className="h-[38px] whitespace-nowrap rounded-full bg-gradient-to-r from-[#CE3345] to-[#992A37] px-4 font-[family-name:var(--font-jakarta)] text-[14px] font-medium text-white shadow-[0_2px_6px_rgba(153,42,55,0.35)]"

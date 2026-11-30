@@ -384,6 +384,16 @@ export const landingPage = defineType({
           type: 'image',
         }),
         defineField({ name: 'booksAlt', title: 'Books Image Description (Alt Text)', type: 'string' }),
+        defineField({
+          name: 'arrowImage',
+          title: 'White Curved Arrow Image (transparent PNG, shown above the books pointing to the heading, laptop and up)',
+          type: 'image',
+        }),
+        defineField({
+          name: 'scribbleImage',
+          title: 'Scribble Image (black tangle next to the last thought bubble, transparent PNG, laptop and up)',
+          type: 'image',
+        }),
       ],
     }),
 
@@ -481,6 +491,45 @@ export const landingPage = defineType({
                 defineField({ name: 'text', title: 'Review Text', type: 'text', rows: 4 }),
               ],
               preview: { select: { title: 'name', subtitle: 'subtitle', media: 'photo' } },
+            },
+          ],
+        }),
+      ],
+    }),
+
+    // FAQ SECTION (new)
+    defineField({
+      name: 'faq',
+      title: 'FAQ Section',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'heading',
+          title: 'Heading (grey line)',
+          type: 'string',
+          initialValue: 'Have Question?',
+          validation: (Rule) => Rule.required(),
+        }),
+        defineField({ name: 'highlight', title: 'Heading (red line)', type: 'string', initialValue: 'Ask Us!' }),
+        defineField({
+          name: 'items',
+          title: 'Questions and Answers (click to open on the site)',
+          type: 'array',
+          of: [
+            {
+              type: 'object',
+              name: 'faqItem',
+              title: 'Question',
+              fields: [
+                defineField({
+                  name: 'question',
+                  title: 'Question',
+                  type: 'string',
+                  validation: (Rule) => Rule.required(),
+                }),
+                defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4 }),
+              ],
+              preview: { select: { title: 'question', subtitle: 'answer' } },
             },
           ],
         }),
